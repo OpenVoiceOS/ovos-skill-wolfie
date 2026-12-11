@@ -53,8 +53,7 @@ class WolframAlphaSkill(FallbackSkill):
     def handle_search(self, message: Message):
         query = message.data["query"]
         sess = SessionManager.get(message)
-        if sess.session_id == "default":
-            self.gui.show_animated_image("wolfie.gif")
+        self.gui.show_animated_image("wolfie.gif")
         lang = (message.data.get("lang") or sess.lang).split("-")[0]
         answer = self._get_answer(query, lang)
         if answer:
@@ -123,11 +122,9 @@ class WolframAlphaSkill(FallbackSkill):
 
     # common query
     def cq_callback(self, utterance: str, answer: str, lang: str):
-        sess = SessionManager.get()
-        if sess.session_id == "default":
-            image = self.wolfie.get_image(utterance, lang=lang.split("-")[0])
-            self.gui["wolfram_image"] = image or "logo.png"
-            self.gui.show_page("wolf", override_idle=45)
+        image = self.wolfie.get_image(utterance, lang=lang.split("-")[0])
+        self.gui["wolfram_image"] = image or "logo.png"
+        self.gui.show_page("wolf", override_idle=45)
 
     @common_query(callback=cq_callback)
     def match_common_query(self, phrase: str, lang: str) -> Optional[Tuple[str, float]]:

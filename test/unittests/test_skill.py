@@ -83,13 +83,13 @@ class TestHandleSearch(unittest.TestCase):
             self.skill.handle_search(self._msg())
         self.skill.gui.show_animated_image.assert_called_once_with("wolfie.gif")
 
-    def test_gui_not_shown_for_remote_session(self):
+    def test_gui_shown_for_remote_session(self):
         self.skill.wolfie.get_spoken_answer.return_value = "42"
         with patch("ovos_skill_wolfie.SessionManager") as sm:
             sm.get.return_value.session_id = "remote-xyz"
             sm.get.return_value.lang = "en-US"
             self.skill.handle_search(self._msg())
-        self.skill.gui.show_animated_image.assert_not_called()
+        self.skill.gui.show_animated_image.assert_called_once_with("wolfie.gif")
 
     def test_lang_stripped_to_base(self):
         self.skill.wolfie.get_spoken_answer.return_value = "42"
@@ -205,11 +205,11 @@ class TestCqCallback(unittest.TestCase):
             self.skill.cq_callback("xyzzy", "42", "en-US")
         self.skill.gui.__setitem__.assert_called_with("wolfram_image", "logo.png")
 
-    def test_no_gui_for_remote_session(self):
+    def test_shows_page_for_remote_session(self):
         with patch("ovos_skill_wolfie.SessionManager") as sm:
             sm.get.return_value.session_id = "remote-xyz"
             self.skill.cq_callback("query", "answer", "en-US")
-        self.skill.gui.show_page.assert_not_called()
+        self.skill.gui.show_page.assert_called_once_with("wolf", override_idle=45)
 
 
 # ---------------------------------------------------------------------------
