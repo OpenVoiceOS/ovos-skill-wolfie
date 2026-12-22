@@ -3,10 +3,12 @@ Unit tests for WolframAlphaSkill.
 
 Uses FakeBus and mocked WolframAlphaRetrievalEngine — no network, no API key, no daemon.
 """
+import threading
 import unittest
 from unittest.mock import MagicMock, patch
 
 from ovos_bus_client.message import Message
+from ovos_bus_client.session import Session
 from ovos_utils.fakebus import FakeBus
 
 
@@ -210,6 +212,64 @@ class TestCqCallback(unittest.TestCase):
             sm.get.return_value.session_id = "remote-xyz"
             self.skill.cq_callback("query", "answer", "en-US")
         self.skill.gui.show_page.assert_called_once_with("wolf", override_idle=45)
+
+
+# ---------------------------------------------------------------------------
+# gui.* messages on the bus
+# ---------------------------------------------------------------------------
+
+class TestGuiMessageSession(unittest.TestCase):
+    """ovos-gui routes a page by the session in the message context. A page
+    without the caller's session lands on the screen of the local device."""
+
+    def setUp(self):
+        self.skill = _make_skill()
+        self.skill.wolfie.get_spoken_answer.return_value = "8849 meters."
+        self.skill.wolfie.get_image.return_value = "http://img/everest.png"
+        self.gui_messages = []
+        for topic in ("gui.value.set", "gui.page.show"):
+            self.skill.bus.on(topic, self.gui_messages.append)
+
+    def _assert_page_sent_to(self, session_id):
+        self.assertEqual([m.msg_type for m in self.gui_messages],
+                         ["gui.value.set", "gui.page.show"])
+        value, page = self.gui_messages
+        self.assertEqual(value.data["wolfram_image"], "http://img/everest.png")
+        self.assertEqual(page.data["page_names"], ["wolf"])
+        for message in self.gui_messages:
+            self.assertEqual(message.context["session"]["session_id"], session_id)
+            self.assertEqual(message.context["skill_id"], "test.wolfie")
+
+    def _common_query_action(self, session_id):
+        self.skill.bus.emit(Message(
+            "question:action.test.wolfie",
+            data={"skill_id": "test.wolfie", "phrase": "how tall is Everest",
+                  "answer": "8849 meters."},
+            context={"session": Session(session_id).serialize()}))
+
+    def _fallback_request(self, session_id):
+        # workshop runs the fallback handler in its own thread
+        done = threading.Event()
+        self.skill.bus.on("ovos.skills.fallback.test.wolfie.response",
+                          lambda _: done.set())
+        self.skill.bus.emit(Message(
+            "ovos.skills.fallback.test.wolfie.request",
+            data={"utterance": "how tall is Everest",
+                  "utterances": ["how tall is Everest"], "lang": "en-US"},
+            context={"session": Session(session_id).serialize()}))
+        self.assertTrue(done.wait(10))
+
+    def test_common_query_page_keeps_remote_session(self):
+        self._common_query_action("remote-xyz")
+        self._assert_page_sent_to("remote-xyz")
+
+    def test_common_query_page_keeps_default_session(self):
+        self._common_query_action("default")
+        self._assert_page_sent_to("default")
+
+    def test_fallback_page_keeps_remote_session(self):
+        self._fallback_request("remote-xyz")
+        self._assert_page_sent_to("remote-xyz")
 
 
 # ---------------------------------------------------------------------------
