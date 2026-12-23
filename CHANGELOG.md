@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.1a1](https://github.com/OpenVoiceOS/ovos-skill-wolfie/tree/0.13.1a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wolfie/compare/0.13.0a2...0.13.1a1)
+
+**Merged pull requests:**
+
+- fix: show GUI pages for every session [\#181](https://github.com/OpenVoiceOS/ovos-skill-wolfie/pull/181) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.13.0a2](https://github.com/OpenVoiceOS/ovos-skill-wolfie/tree/0.13.0a2) (2026-10-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wolfie/compare/0.13.0a1...0.13.0a2)
@@ -371,17 +379,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wolfie/compare/0.5.3a2...0.5.3)
 
-**Merged pull requests:**
-
-- Release 0.5.3a2 [\#76](https://github.com/OpenVoiceOS/ovos-skill-wolfie/pull/76) ([github-actions[bot]](https://github.com/apps/github-actions))
-
 ## [0.5.3a2](https://github.com/OpenVoiceOS/ovos-skill-wolfie/tree/0.5.3a2) (2025-04-11)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wolfie/compare/0.5.3a1...0.5.3a2)
-
-**Merged pull requests:**
-
-- Blacklist2 [\#75](https://github.com/OpenVoiceOS/ovos-skill-wolfie/pull/75) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.5.3a1](https://github.com/OpenVoiceOS/ovos-skill-wolfie/tree/0.5.3a1) (2025-04-11)
 
