@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.1a2](https://github.com/OpenVoiceOS/ovos-skill-wolfie/tree/0.13.1a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wolfie/compare/0.13.1a1...0.13.1a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#186](https://github.com/OpenVoiceOS/ovos-skill-wolfie/pull/186) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.13.1a1](https://github.com/OpenVoiceOS/ovos-skill-wolfie/tree/0.13.1a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wolfie/compare/0.13.0a2...0.13.1a1)
@@ -370,10 +378,6 @@
 ## [0.5.4a1](https://github.com/OpenVoiceOS/ovos-skill-wolfie/tree/0.5.4a1) (2025-05-15)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wolfie/compare/0.5.3...0.5.4a1)
-
-**Merged pull requests:**
-
-- fix: standardize urls / skill-id / pypi-name [\#78](https://github.com/OpenVoiceOS/ovos-skill-wolfie/pull/78) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.5.3](https://github.com/OpenVoiceOS/ovos-skill-wolfie/tree/0.5.3) (2025-04-11)
 
