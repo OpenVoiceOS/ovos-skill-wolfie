@@ -36,7 +36,7 @@ Before the fallback pipeline picks a skill, it asks each fallback skill if it ca
 
 The pipeline waits a short time for the reply, 0.5 seconds by default. When Wolfram Alpha is slower, the pipeline does not pick this skill in that stage.
 
-When the handler has no answer, it says nothing and passes the sentence on.
+When the skill has no answer to that first question, the pipeline does not pick it, and the next fallback skill can get the sentence. After the pipeline picks this skill, no other skill gets the sentence. If the handler then has no answer, it says nothing.
 
 ## Cache
 
@@ -45,6 +45,8 @@ The skill keeps the last `64` questions with their answers, for `cache_ttl` seco
 ## What leaves the device
 
 The answer request goes to Wolfram Alpha. It has the question, your AppID, the unit system and the coordinates from `location.coordinate` in `mycroft.conf`.
+
+After a fallback answer or a common query answer, the skill also asks Wolfram Alpha for the result image. It does this also when the device has no screen. The image request has the question, your AppID and the unit system. The skill does not send it when the temporary folder of the system already has the image for that question.
 
 For a language other than English, the translation plugin gets the question and the answer. The [default plugin](settings.md#languages-other-than-english) sends them to a translation server.
 

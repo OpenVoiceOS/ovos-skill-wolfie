@@ -31,7 +31,7 @@ The skill and its Wolfram Alpha engine read these keys, or the OpenVoiceOS pipel
 
 | Key | Effect |
 | :--- | :--- |
-| `intents.pipeline` | Add `ovos-common-query-pipeline-plugin` to the list, and install that package, to use the common query path. The position in the list sets which stages run before it. |
+| `intents.pipeline` | Add `ovos-common-query-pipeline-plugin` to the list, and install that package with `uv pip install --prerelease=allow ovos-common-query-pipeline-plugin`, to use the common query path. The flag is necessary because the stable release of the plugin does not accept `ovos-workshop` 9. The position in the list sets which stages run before it. |
 | `skills.fallbacks.fallback_priorities` | A number for `ovos-skill-wolfie.openvoiceos` replaces the fallback priority `91`. |
 | `system_unit` | `metric` (the default) or `imperial`. The unit system of the answers. |
 | `location.coordinate` | The `latitude` and `longitude` that go with each answer request. |
